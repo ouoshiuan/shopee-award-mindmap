@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 蝦皮金選獎｜主視覺概念心智圖</title>
+<meta name="description" content="2027 蝦皮金選獎主視覺概念的思考脈絡：從為什麼辦這個獎，到核心主張、發想素材與三個提案。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111110;--ink:#EDEBE6;--mute:#A8A49C;--dim:#85817A;--line:#2E2D2A;--or:#EE4D2D;--panel:#1A1A18}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+h1{font:700 20px/1.2 "Noto Serif TC",serif;margin:0}
+h1 span{color:var(--or)}
+.sub{color:var(--dim);font-size:13px;margin:0}
+.tools{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:0 14px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+#stage{position:relative;overflow:hidden;cursor:grab;touch-action:none;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:28px 28px}
+#stage.pan{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+path{fill:none;stroke:var(--dim);stroke-width:1.4;opacity:.6}
+path.hot{stroke:var(--or);opacity:1;stroke-width:2.2}
+.n{position:absolute;transform:translate(-50%,-50%);padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);white-space:nowrap;cursor:pointer;user-select:none;font-size:14px}
+.n.lf{transform:translate(0,-50%)}
+.n.root{font:700 22px/1.25 "Noto Serif TC",serif;padding:16px 26px;border-radius:10px;border-color:var(--or)}
+.n.branch{font-weight:700;font-size:16px;border-color:var(--mute)}
+.n.branch.shut::after{content:" ＋";color:var(--or)}
+.n.on{background:var(--or);border-color:var(--or);color:#fff}
+.n.path{border-color:var(--or)}
+.n.dim{opacity:.35}
+.card{position:absolute;left:16px;bottom:16px;max-width:min(420px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card .trail{color:var(--dim);font-size:13px;margin:0 0 4px}
+.card .now{font:700 18px/1.4 "Noto Serif TC",serif;margin:0}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
+.zoom{position:absolute;right:16px;bottom:16px;display:flex;gap:6px}
+.zoom button{min-width:40px;padding:0 10px}
+@media(max-width:640px){.card{bottom:68px}.tools button{padding:0 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>2027 蝦皮金選獎 <span>主視覺概念</span></h1>
+    <p class="sub">由上往下讀，就是提案的脈絡。點節點看位置，點粗體節點可以收合或展開。</p>
+  </div>
+  <div class="tools">
+    <button id="openAll" type="button">全部展開</button>
+    <button id="spine" type="button">只看主幹</button>
+    <button id="fit" type="button">看全圖</button>
+  </div>
+</header>
+<div id="stage">
+  <div id="world"><svg id="links"></svg><div id="nodes"></div></div>
+  <div class="card" id="card" hidden><p class="trail" id="trail"></p><p class="now" id="now"></p><ul id="kids"></ul></div>
+  <div class="zoom"><button id="zout" type="button" aria-label="縮小">−</button><button id="zin" type="button" aria-label="放大">＋</button></div>
+</div>
+<script>
+{
+const NODES=[{"id": "w", "text": "1 蝦皮為什麼要辦這個獎？", "parent": "", "kind": "root"}, {"id": "a1", "text": "自身的榮耀", "parent": "w", "kind": "leaf"}, {"id": "a2", "text": "被信任的勳章", "parent": "w", "kind": "leaf"}, {"id": "a3", "text": "他人成功的基石", "parent": "w", "kind": "leaf"}, {"id": "a4", "text": "向心力", "parent": "w", "kind": "leaf"}, {"id": "a5", "text": "2 答案：夥伴關係，不只是榮耀", "parent": "w", "kind": "branch"}, {"id": "a6", "text": "主視覺該講的是關係，不是光", "parent": "a5", "kind": "leaf"}, {"id": "b", "text": "3 那台下坐的是誰？", "parent": "a5", "kind": "branch"}, {"id": "b1", "text": "做生意的人", "parent": "b", "kind": "leaf"}, {"id": "b2", "text": "賣給另一個人", "parent": "b", "kind": "leaf"}, {"id": "b3", "text": "一頭打包，一頭收包裹", "parent": "b", "kind": "leaf"}, {"id": "b5", "text": "2026 典禮：品牌 28 獎、賣家 17 獎，約 600 人", "parent": "b", "kind": "leaf"}, {"id": "nw", "text": "4 為什麼是現在？", "parent": "b", "kind": "branch"}, {"id": "b4", "text": "Real Connection", "parent": "nw", "kind": "leaf"}, {"id": "nw1", "text": "酷炫帥、沒有人味的視覺，已經打動不了人", "parent": "nw", "kind": "leaf"}, {"id": "x", "text": "5 核心主張：數字背後，都是一個個真實的人", "parent": "nw", "kind": "branch", "dx": 12.613792151234758, "dy": -140.5571812446664}, {"id": "x1", "text": "人與生活的痕跡", "parent": "x", "kind": "leaf"}, {"id": "x2", "text": "一整年努力打拼的證明", "parent": "x", "kind": "leaf"}, {"id": "mt", "text": "6 怎麼做：材料本身就是證據", "parent": "x", "kind": "branch"}, {"id": "mt1", "text": "不做：用材料模擬數據（只是換材質的圖表）", "parent": "mt", "kind": "leaf"}, {"id": "mt2", "text": "證據：材料是一年真實留下的痕跡", "parent": "mt", "kind": "leaf", "dx": 22.27763388185081, "dy": -60.510704997214}, {"id": "mt3", "text": "參與：得獎者一起完成作品", "parent": "mt", "kind": "leaf"}, {"id": "m", "text": "7 發想素材", "parent": "mt", "kind": "branch"}, {"id": "c", "text": "數據感性化", "parent": "m", "kind": "branch"}, {"id": "c1", "text": "雙11 首分鐘 73 倍", "parent": "c", "kind": "leaf"}, {"id": "c2", "text": "130 萬人一起熬夜", "parent": "c", "kind": "leaf"}, {"id": "c3", "text": "中小賣家 28 倍", "parent": "c", "kind": "leaf"}, {"id": "c4", "text": "600 萬人選無包裝", "parent": "c", "kind": "leaf"}, {"id": "c5", "text": "2,500 個店到店據點", "parent": "c", "kind": "leaf"}, {"id": "c6", "text": "第一筆訂單", "parent": "c", "kind": "leaf"}, {"id": "d", "text": "實體材料", "parent": "m", "kind": "branch"}, {"id": "d1", "text": "蝦皮紙箱", "parent": "d", "kind": "leaf"}, {"id": "d2", "text": "橘色封箱膠帶", "parent": "d", "kind": "leaf"}, {"id": "d3", "text": "出貨單", "parent": "d", "kind": "leaf"}, {"id": "d4", "text": "智取櫃格子", "parent": "d", "kind": "leaf"}, {"id": "d5", "text": "回收再用", "parent": "d", "kind": "leaf"}, {"id": "p", "text": "8 三個提案", "parent": "m", "kind": "branch"}, {"id": "e", "text": "提案一 金繕", "parent": "p", "kind": "branch"}, {"id": "e1", "text": "每一道痕，都值得被看見", "parent": "e", "kind": "leaf"}, {"id": "e4", "text": "數據：裂痕走向＝全年訂單曲線，最粗在雙11", "parent": "e", "kind": "leaf"}, {"id": "e2", "text": "磨到起毛的膠台", "parent": "e", "kind": "leaf"}, {"id": "e5", "text": "參與：入圍者寄來今年最常用的工具", "parent": "e", "kind": "leaf"}, {"id": "e3", "text": "用橘色修補", "parent": "e", "kind": "leaf"}, {"id": "f", "text": "提案二 交織", "parent": "p", "kind": "branch"}, {"id": "f1", "text": "每一筆，都是兩個人的交會", "parent": "f", "kind": "leaf"}, {"id": "f2", "text": "賣家是經線，買家是緯線", "parent": "f", "kind": "leaf"}, {"id": "f4", "text": "數據：365 排緯線，越近雙11越密", "parent": "f", "kind": "leaf"}, {"id": "f5", "text": "材料：橘色膠帶、出貨單紙條、回收紙箱切條", "parent": "f", "kind": "leaf"}, {"id": "f3", "text": "典禮當天織入最後一條", "parent": "f", "kind": "leaf"}, {"id": "g", "text": "提案三 年輪", "parent": "p", "kind": "branch"}, {"id": "g1", "text": "從第一筆訂單開始", "parent": "g", "kind": "leaf"}, {"id": "g2", "text": "瓦楞紙捲成年輪", "parent": "g", "kind": "leaf"}, {"id": "g4", "text": "數據：每圈一年，寬度＝那年的成長", "parent": "g", "kind": "leaf"}, {"id": "g5", "text": "參與：得獎者提供開店年份與第一筆訂單的故事", "parent": "g", "kind": "leaf"}, {"id": "g3", "text": "撐過每一年的堅持", "parent": "g", "kind": "leaf"}, {"id": "rec", "text": "9 建議：交織為主案，金繕為對照", "parent": "p", "kind": "branch"}, {"id": "rc1", "text": "交織最能講出夥伴關係", "parent": "rec", "kind": "leaf"}, {"id": "rc2", "text": "代價：大幅織布最花時間", "parent": "rec", "kind": "leaf"}, {"id": "rc3", "text": "交織的亮點可借金繕手法：只有被織進去的地方發光", "parent": "rec", "kind": "leaf"}, {"id": "h", "text": "10 色彩：黑橘取代黑金", "parent": "rec", "kind": "branch"}, {"id": "h1", "text": "黑橘，取代黑金", "parent": "h", "kind": "leaf"}, {"id": "h2", "text": "金色只留給壓軸", "parent": "h", "kind": "leaf"}, {"id": "ex", "text": "11 同一個概念，貫穿整場典禮（以交織為例）", "parent": "h", "kind": "branch", "dx": 184.33864048549108, "dy": 372.0136369977679}, {"id": "ex1", "text": "開場：從一條線開始，越織越密，雙11 那排亮起", "parent": "ex", "kind": "leaf"}, {"id": "ex2", "text": "標題卡：每個獎項換上屬於它的那一段布", "parent": "ex", "kind": "leaf"}, {"id": "ex3", "text": "名單：名字隨著線被織進布裡", "parent": "ex", "kind": "leaf"}, {"id": "ex4", "text": "獎座：含得獎者那條線的織片", "parent": "ex", "kind": "leaf"}, {"id": "ex5", "text": "現場：實體作品放在入口當拍照點", "parent": "ex", "kind": "leaf"}];
+const $=i=>document.getElementById(i);
+const stage=$('stage'),world=$('world'),svg=$('links'),box=$('nodes');
+const byId=id=>NODES.find(n=>n.id===id),kids=id=>NODES.filter(n=>n.parent===id);
+const ROOT=NODES.find(n=>!n.parent).id;
+let sel=null,shut=new Set(),view={x:0,y:0,k:1};
+const SLOT=330,ROW=150,LH=46;
+function widthOf(id){const s=kids(id).filter(k=>kids(k.id).length);return Math.max(SLOT,s.reduce((t,k)=>t+widthOf(k.id),0))}
+function layout(){
+  const put=(id,x0,y)=>{const n=byId(id),ks=kids(id),lf=ks.filter(k=>!kids(k.id).length),sb=ks.filter(k=>kids(k.id).length),w=widthOf(id);
+    n.bx=sb.length?x0+w/2:x0+70;n.by=y;lf.forEach((k,i)=>{k.bx=n.bx+30;k.by=y+(n.kind==='root'?78:58)+i*LH});
+    let sx=x0;const sy=y+(n.kind==='root'?40:0)+ROW+(lf.length?lf.length*LH:0);sb.forEach(k=>{put(k.id,sx,sy);sx+=widthOf(k.id)})};
+  put(ROOT,0,0);
+  const off=(id,ox,oy)=>{const n=byId(id);ox+=n.dx||0;oy+=n.dy||0;n.x=n.bx+ox;n.y=n.by+oy;kids(id).forEach(k=>off(k.id,ox,oy))};off(ROOT,0,0);
+}
+const isLeaf=n=>n.parent&&!kids(n.id).length;
+function hiddenSet(){const h=new Set();const walk=(id,hide)=>{kids(id).forEach(k=>{if(hide)h.add(k.id);walk(k.id,hide||shut.has(k.id))})};walk(ROOT,shut.has(ROOT));return h}
+function ancestors(id){const a=new Set();let n=byId(id);while(n){a.add(n.id);n=byId(n.parent)}return a}
+function render(){
+  const hid=hiddenSet(),path=sel?ancestors(sel):new Set();
+  box.textContent='';
+  for(const n of NODES){if(hid.has(n.id))continue;
+    const d=document.createElement('div');
+    d.className='n '+(n.kind==='root'?'root':kids(n.id).length?'branch':'leaf')+(isLeaf(n)?' lf':'')+(shut.has(n.id)?' shut':'')+(n.id===sel?' on':path.has(n.id)?' path':'');
+    d.dataset.id=n.id;d.textContent=n.text;d.style.left=n.x+'px';d.style.top=n.y+'px';d.tabIndex=0;box.appendChild(d)}
+  svg.innerHTML=NODES.filter(n=>n.parent&&!hid.has(n.id)).map(n=>{const p=byId(n.parent),c=path.has(n.id)?'hot':'';
+    if(isLeaf(n))return `<path class="${c}" d="M${p.x},${p.y} V${n.y} H${n.x}"/>`;const my=(p.y+n.y)/2;
+    return `<path class="${c}" d="M${p.x},${p.y} C${p.x},${my} ${n.x},${my} ${n.x},${n.y}"/>`}).join('');
+  card();
+}
+function card(){const c=$('card');if(!sel){c.hidden=true;return}const n=byId(sel);c.hidden=false;
+  $('trail').textContent=[...ancestors(sel)].reverse().slice(0,-1).map(i=>byId(i).text).join(' › ');
+  $('now').textContent=n.text;const ul=$('kids');ul.textContent='';
+  kids(n.id).forEach(k=>{const li=document.createElement('li');li.textContent=k.text;ul.appendChild(li)})}
+function apply(){world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`}
+function bounds(){const v=NODES.filter(n=>!hiddenSet().has(n.id)),xs=v.map(n=>n.x),ys=v.map(n=>n.y);return{x0:Math.min(...xs)-180,x1:Math.max(...xs)+280,y0:Math.min(...ys)-60,y1:Math.max(...ys)+80}}
+function fit(){const b=bounds(),W=stage.clientWidth,H=stage.clientHeight;view.k=Math.max(.2,Math.min(1.1,Math.min(W/(b.x1-b.x0),H/(b.y1-b.y0))));view.x=(W-(b.x1-b.x0)*view.k)/2-b.x0*view.k;view.y=(H-(b.y1-b.y0)*view.k)/2-b.y0*view.k;apply()}
+function top0(){const b=bounds(),W=stage.clientWidth;view.k=Math.max(.35,Math.min(1,W/(b.x1-b.x0)));view.x=W/2-byId(ROOT).x*view.k;view.y=40-b.y0*view.k;apply()}
+function zoomAt(mx,my,f){const k=Math.max(.2,Math.min(2.5,view.k*f));view.x=mx-(mx-view.x)*k/view.k;view.y=my-(my-view.y)*k/view.k;view.k=k;apply()}
+function tap(id){const n=byId(id);if(kids(id).length&&sel===id){shut.has(id)?shut.delete(id):shut.add(id)}else if(kids(id).length&&shut.has(id)){shut.delete(id)}sel=id;render()}
+const pts=new Map();let drag=null,pinch=null;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,.card'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});stage.setPointerCapture(e.pointerId);
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};drag=null;return}
+  drag={sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,id:e.target.closest('.n')?.dataset.id,moved:false}});
+stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=stage.getBoundingClientRect();zoomAt((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d/pinch.d);pinch.d=d;return}
+  if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(!drag.moved&&Math.hypot(dx,dy)<5)return;drag.moved=true;stage.classList.add('pan');view.x=drag.vx+dx;view.y=drag.vy+dy;apply()});
+const end=e=>{pts.delete(e.pointerId);stage.classList.remove('pan');if(pts.size<2)pinch=null;if(drag&&!drag.moved){drag.id?tap(drag.id):(sel=null,render())}drag=null};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);drag=null;pinch=null});
+stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*.0015))},{passive:false});
+box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(e.target.dataset.id)}});
+$('zin').onclick=()=>zoomAt(stage.clientWidth/2,stage.clientHeight/2,1.25);
+$('zout').onclick=()=>zoomAt(stage.clientWidth/2,stage.clientHeight/2,.8);
+$('fit').onclick=fit;
+$('openAll').onclick=()=>{shut.clear();render();top0()};
+$('spine').onclick=()=>{shut=new Set(NODES.filter(n=>kids(n.id).length&&!kids(n.id).some(k=>kids(k.id).length)).map(n=>n.id));render();top0()};
+layout();render();top0();
+}
+</script>
+</body>
+</html>
